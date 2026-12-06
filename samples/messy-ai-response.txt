@@ -1,0 +1,51 @@
+Klar! Ich habe für dich recherchiert. Hier sind die Ergebnisse. Bitte prüfe die Angaben noch einmal selbst. 😊
+
+```text
+=== BEWERBUNG ===
+**FIRMA:** Pflegeklinik Sonnenschein GmbH
+STRASSE: Sonnenallee 12
+PLZ_ORT: 12045 Berlin
+ANSPRECHPARTNER: Frau Dr. Anna Schmidt
+ANREDE: Sehr geehrte Frau Schmidt
+AUSBILDUNGSBERUF: Pflegefachfrau
+BEGINN: 01.09.2026
+BEWERBUNGSFRIST: 30.06.2026
+AUSBILDUNG_VERFÜGBAR: JA
+PERSÖNLICHER_SATZ: Die Klinik verbindet menschliche Nähe mit moderner Pflege.
+QUELLE: https://example.com/karriere/pflegeklinik
+=== ENDE ===
+```
+
+Und hier noch zwei weitere Betriebe:
+
+```text
+===BEWERBUNG===
+firma: Autohaus Müller
+strasse: Industriestraße 5
+plz_ort: 20095 Hamburg
+ansprechpartner: unbekannt
+anrede: Sehr geehrte Damen und Herren
+ausbildungsberuf: Automobilkaufmann/-frau
+beginn: 01.08.2026
+bewerbungsfrist: UNBEKANNT
+ausbildung_verfuegbar: unklar
+persoenlicher_satz: Ich interessiere mich für moderne Mobilität und guten Kundenservice.
+quelle: <https://example.com/auto-mueller>
+===ENDE===
+
+=== BEWERBUNG ===
+FIRMA: Bäckerei Krüger
+STRASSE: Hauptstraße 1
+PLZ_ORT: 10115 Berlin
+ANSPRECHPARTNER: UNBEKANNT
+ANREDE: Sehr geehrte Damen und Herren
+AUSBILDUNGSBERUF: Bäckereifachverkäufer/-in
+BEGINN: 01.09.2026
+BEWERBUNGSFRIST: 15.05.2026
+AUSBILDUNG_VERFUEGBAR: NEIN
+PERSOENLICHER_SATZ: Die handwerkliche Tradition und der freundliche Laden gefallen mir.
+QUELLE: https://example.com/baeckerei
+=== ENDE ===
+```
+
+Sag Bescheid, wenn ich noch etwas ergänzen soll!

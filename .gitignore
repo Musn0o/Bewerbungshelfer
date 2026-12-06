@@ -1,0 +1,27 @@
+# dependencies / build
+node_modules
+dist
+dist-ssr
+coverage
+.vercel
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# local video/tutorial source files (do not ship or commit)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
