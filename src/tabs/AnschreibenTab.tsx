@@ -73,6 +73,16 @@ export function AnschreibenTab() {
   )
   const researchValid = researchLines.length >= 1 && researchLines.length <= MAX_COMPANIES
 
+  const appliedCompanyNames = useMemo(
+    () =>
+      new Set(
+        data.tracker
+          .map((entry) => entry.firma.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    [data.tracker],
+  )
+
   const selectedCompany = useMemo(() => {
     return (
       data.companies.find((company) => company.id === selectedCompanyId) ??
@@ -575,6 +585,7 @@ export function AnschreibenTab() {
                     key={company.id}
                     company={company}
                     open={index === 0}
+                    alreadyApplied={appliedCompanyNames.has(company.firma.trim().toLowerCase())}
                     onChange={(patch) => updateCompany(company.id, patch)}
                     onDelete={() => removeCompany(company.id)}
                   />
@@ -821,17 +832,18 @@ export function AnschreibenTab() {
 interface CompanyCardProps {
   company: CompanyData
   open: boolean
+  alreadyApplied: boolean
   onChange: (patch: Partial<CompanyData>) => void
   onDelete: () => void
 }
 
-function CompanyCard({ company, open, onChange, onDelete }: CompanyCardProps) {
+function CompanyCard({ company, open, alreadyApplied, onChange, onDelete }: CompanyCardProps) {
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(open)
   const noContact = !company.ansprechpartner.trim()
   const noSource = !/^https?:\/\//i.test(company.quelle.trim())
   const availability = company.ausbildungVerfuegbar
-  const hasWarnings = availability !== 'JA' || noContact || noSource
+  const hasWarnings = availability !== 'JA' || noContact || noSource || alreadyApplied
 
   return (
     <details
@@ -856,7 +868,10 @@ function CompanyCard({ company, open, onChange, onDelete }: CompanyCardProps) {
           )}
           {noContact && <span className="badge badge-warn">{t('company.badgeNoContact')}</span>}
           {noSource && <span className="badge badge-warn">{t('company.badgeNoSource')}</span>}
-          {availability === 'JA' && !noContact && !noSource && (
+          {alreadyApplied && (
+            <span className="badge badge-warn">{t('company.badgeAlreadyApplied')}</span>
+          )}
+          {availability === 'JA' && !noContact && !noSource && !alreadyApplied && (
             <span className="badge badge-ok">✓</span>
           )}
         </span>

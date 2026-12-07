@@ -133,6 +133,7 @@
     "badgeUnclear": "Availability unclear",
     "badgeNoContact": "No confirmed contact person",
     "badgeNoSource": "No source",
+    "badgeAlreadyApplied": "Already applied",
     "fieldEmpty": "Missing",
     "openCard": "Edit card",
     "delete": "Remove company",
