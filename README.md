@@ -42,7 +42,7 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 ### Anschreiben generator
 
 - Fill in your profile once and paste your master letter — or let your AI chatbot write it with the built-in German prompt.
-- Research up to 10 companies with an AI prompt that asks for verified details and source links.
+- Research up to 50 companies. Larger lists are split into batches of 10 for the AI prompt, which asks for verified details and source links.
 - A forgiving parser accepts messy AI answers, markdown fences, different key spellings and multiple companies.
 - DIN 5008 Form-B-style layout with sender and recipient blocks, date, subject, salutation, closing, signature and enclosures.
 - Live PDF preview, one-page overflow warning, per-company download and all letters as a ZIP.
@@ -73,7 +73,7 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 ## How it works
 
 1. **Fill in your profile** and paste a master cover letter — or copy the built-in prompt into ChatGPT, Claude or Gemini and paste the result back.
-2. **Research companies** by pasting one or more names, copying the research prompt into your AI chatbot, then pasting the answer back. The app turns it into editable cards.
+2. **Research companies** by pasting one or more names. Lists above 10 are split into batches; copy one research prompt at a time, paste each answer back, and the app adds the results as editable cards.
 3. **Check the preview** and download individual cover letters or all of them as a ZIP.
 4. **Combine, compress, done** — merge your letter, CV and certificates into one PDF, then track the application in the built-in list.
 

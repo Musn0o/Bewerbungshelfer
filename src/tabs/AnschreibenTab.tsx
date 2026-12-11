@@ -10,6 +10,13 @@ import { generateLetterPdf, type LetterResult } from '../lib/letterPdf'
 import { parseCompanies } from '../lib/parser'
 import { findMissingPlaceholders, PLACEHOLDERS } from '../lib/placeholders'
 import { buildMasterPrompt, buildResearchPrompt } from '../lib/prompts'
+import {
+  MAX_RESEARCH_COMPANIES,
+  RESEARCH_BATCH_SIZE,
+  mergeCompanyResults,
+  normalizedCompanyName,
+  splitResearchBatches,
+} from '../lib/research'
 import { buildLetterFilename, sanitizeFilename } from '../lib/sanitize'
 import { toLocalIsoDate } from '../lib/date'
 import {
@@ -21,8 +28,6 @@ import {
   newId,
 } from '../lib/types'
 import { useAppData } from '../state/AppDataContext'
-
-const MAX_COMPANIES = 10
 
 const PdfPreview = lazy(() =>
   import('../components/PdfPreview').then((module) => ({ default: module.PdfPreview })),
@@ -42,9 +47,11 @@ export function AnschreibenTab() {
   const { data, setData, update } = useAppData()
   const [step, setStep] = useState(0)
   const [researchInput, setResearchInput] = useState('')
+  const [batchIndex, setBatchIndex] = useState(0)
   const [aiOutput, setAiOutput] = useState('')
   const [parseCount, setParseCount] = useState<number | null>(null)
   const [parseError, setParseError] = useState('')
+  const [parseNote, setParseNote] = useState('')
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>('')
   const [preview, setPreview] = useState<LetterResult | null>(null)
   const [previewLoading, setPreviewLoading] = useState(false)
@@ -71,13 +78,28 @@ export function AnschreibenTab() {
     () => researchInput.split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
     [researchInput],
   )
-  const researchValid = researchLines.length >= 1 && researchLines.length <= MAX_COMPANIES
+  const researchBatches = useMemo(() => splitResearchBatches(researchLines), [researchLines])
+  const totalBatches = researchBatches.length
+  const activeBatchIndex = Math.min(batchIndex, Math.max(totalBatches - 1, 0))
+  const activeBatch = researchBatches[activeBatchIndex] ?? []
+  const researchValid =
+    researchLines.length >= 1 && researchLines.length <= MAX_RESEARCH_COMPANIES
+
+  useEffect(() => {
+    if (totalBatches === 0 && batchIndex !== 0) {
+      setBatchIndex(0)
+      return
+    }
+    if (totalBatches > 0 && batchIndex >= totalBatches) {
+      setBatchIndex(totalBatches - 1)
+    }
+  }, [batchIndex, totalBatches])
 
   const appliedCompanyNames = useMemo(
     () =>
       new Set(
         data.tracker
-          .map((entry) => entry.firma.trim().toLowerCase())
+          .map((entry) => normalizedCompanyName(entry.firma))
           .filter(Boolean),
       ),
     [data.tracker],
@@ -173,6 +195,7 @@ export function AnschreibenTab() {
   }
 
   const addBlankCompany = () => {
+    if (data.companies.length >= MAX_RESEARCH_COMPANIES) return
     const company = { ...emptyCompany(), ausbildungsberuf: targetJob }
     setData((current) => ({ ...current, companies: [...current.companies, company] }))
     setSelectedCompanyId(company.id)
@@ -181,23 +204,56 @@ export function AnschreibenTab() {
 
   const handleParse = () => {
     setParseError('')
+    setParseNote('')
     setParseCount(null)
     const result = parseCompanies(aiOutput)
     if (result.companies.length === 0) {
       setParseError(t('research.parseError'))
       return
     }
-    const companies = result.companies.slice(0, MAX_COMPANIES).map((company) =>
+    const expectedCount = activeBatch.length
+    const incoming =
+      expectedCount > 0 ? result.companies.slice(0, expectedCount) : result.companies
+    const companies = incoming.map((company) =>
       targetJob && !company.ausbildungsberuf.trim()
         ? { ...company, ausbildungsberuf: targetJob }
         : company,
     )
-    setData((current) => ({ ...current, companies }))
-    setSelectedCompanyId(companies[0].id)
-    setParseCount(companies.length)
-    if (result.companies.length > MAX_COMPANIES) {
-      setParseError(t('research.tooMany'))
+    const merged = mergeCompanyResults(data.companies, companies, MAX_RESEARCH_COMPANIES)
+    if (merged.added === 0) {
+      setParseError(t('research.parsedNone'))
+      return
     }
+    setData((current) => ({ ...current, companies: merged.companies }))
+    const firstAdded = merged.companies[data.companies.length]
+    if (firstAdded) setSelectedCompanyId(firstAdded.id)
+    setParseCount(merged.added)
+    const notes: string[] = []
+    if (expectedCount > 0 && result.companies.length !== expectedCount) {
+      notes.push(
+        t('research.batchCountMismatch', {
+          expected: expectedCount,
+          received: result.companies.length,
+        }),
+      )
+    }
+    if (merged.skipped > 0) {
+      notes.push(t('research.parsedSkipped', { count: merged.skipped }))
+    }
+    if (notes.length > 0) setParseNote(notes.join(' '))
+    const countMatches = expectedCount === 0 || result.companies.length === expectedCount
+    if (countMatches && activeBatchIndex < totalBatches - 1) {
+      setBatchIndex(activeBatchIndex + 1)
+      setAiOutput('')
+    }
+  }
+
+  const selectBatch = (index: number) => {
+    setBatchIndex(index)
+    setAiOutput('')
+    setParseCount(null)
+    setParseError('')
+    setParseNote('')
   }
 
   const handleSignature = async (file: File | undefined) => {
@@ -494,7 +550,12 @@ export function AnschreibenTab() {
               <h2 id="research-heading" className="text-lg font-semibold text-slate-900 dark:text-white">
                 {t('research.title')}
               </h2>
-              <p className="hint mt-1">{t('research.intro')}</p>
+              <p className="hint mt-1">
+                {t('research.intro', {
+                  max: MAX_RESEARCH_COMPANIES,
+                  batch: RESEARCH_BATCH_SIZE,
+                })}
+              </p>
               {targetJob && (
                 <p className="mt-2">
                   <span className="badge badge-ok">
@@ -506,18 +567,23 @@ export function AnschreibenTab() {
 
             <div>
               <label className="label" htmlFor="research-input">
-                {t('research.title')} ({researchLines.length}/{MAX_COMPANIES})
+                {t('research.title')} ({researchLines.length}/{MAX_RESEARCH_COMPANIES})
               </label>
               <textarea
                 id="research-input"
                 className="input min-h-[120px] resize-y"
                 value={researchInput}
-                onChange={(event) => setResearchInput(event.target.value)}
+                onChange={(event) => {
+                  setResearchInput(event.target.value)
+                  setParseCount(null)
+                  setParseError('')
+                  setParseNote('')
+                }}
                 placeholder={t('research.placeholder')}
               />
-              {researchLines.length > MAX_COMPANIES && (
+              {researchLines.length > MAX_RESEARCH_COMPANIES && (
                 <p className="mt-1 text-sm font-medium text-red-700 dark:text-red-300">
-                  {t('research.tooMany')}
+                  {t('research.tooMany', { max: MAX_RESEARCH_COMPANIES })}
                 </p>
               )}
               {researchLines.length === 0 && (
@@ -525,9 +591,55 @@ export function AnschreibenTab() {
               )}
             </div>
 
+            {totalBatches > 0 && (
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="badge badge-ok">
+                    {t('research.batchProgress', {
+                      current: activeBatchIndex + 1,
+                      total: totalBatches,
+                    })}
+                  </span>
+                  {totalBatches > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="btn-secondary min-h-[36px] px-3 py-1.5 text-sm"
+                        onClick={() => selectBatch(Math.max(activeBatchIndex - 1, 0))}
+                        disabled={activeBatchIndex === 0}
+                      >
+                        {t('research.previousBatch')}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary min-h-[36px] px-3 py-1.5 text-sm"
+                        onClick={() => selectBatch(Math.min(activeBatchIndex + 1, totalBatches - 1))}
+                        disabled={activeBatchIndex >= totalBatches - 1}
+                      >
+                        {t('research.nextBatch')}
+                      </button>
+                    </>
+                  )}
+                </div>
+                {totalBatches > 1 && (
+                  <p className="hint">{t('research.batchHint', { size: RESEARCH_BATCH_SIZE })}</p>
+                )}
+              </div>
+            )}
+
             <CopyButton
-              text={buildResearchPrompt(researchLines, targetJob)}
-              label={t('research.copyPrompt')}
+              text={buildResearchPrompt(activeBatch, targetJob, {
+                index: activeBatchIndex + 1,
+                total: totalBatches,
+              })}
+              label={
+                totalBatches > 1
+                  ? t('research.copyBatchPrompt', {
+                      current: activeBatchIndex + 1,
+                      total: totalBatches,
+                    })
+                  : t('research.copyPrompt')
+              }
               className="btn-primary w-full sm:w-auto"
               disabled={!researchValid}
             />
@@ -559,6 +671,7 @@ export function AnschreibenTab() {
               )}
             </div>
             {parseError && <Notice tone="danger">{parseError}</Notice>}
+            {parseNote && <Notice tone="warn">{parseNote}</Notice>}
 
             <Notice tone="warn">{t('research.warning')}</Notice>
           </div>
@@ -567,11 +680,16 @@ export function AnschreibenTab() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                  {t('research.cardsTitle')} ({data.companies.length})
+                  {t('research.cardsTitle')} ({data.companies.length}/{MAX_RESEARCH_COMPANIES})
                 </h3>
                 <p className="hint mt-1">{t('research.cardsIntro')}</p>
               </div>
-              <button type="button" className="btn-secondary" onClick={addBlankCompany}>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={addBlankCompany}
+                disabled={data.companies.length >= MAX_RESEARCH_COMPANIES}
+              >
                 {t('common.add')}
               </button>
             </div>
@@ -585,7 +703,7 @@ export function AnschreibenTab() {
                     key={company.id}
                     company={company}
                     open={index === 0}
-                    alreadyApplied={appliedCompanyNames.has(company.firma.trim().toLowerCase())}
+                    alreadyApplied={appliedCompanyNames.has(normalizedCompanyName(company.firma))}
                     onChange={(patch) => updateCompany(company.id, patch)}
                     onDelete={() => removeCompany(company.id)}
                   />

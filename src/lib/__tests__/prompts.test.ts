@@ -17,6 +17,13 @@ describe('prompts', () => {
     expect(prompt).toContain('===BEWERBUNG===')
   })
 
+  it('labels a research batch and forbids extra companies', () => {
+    const prompt = buildResearchPrompt(['Firma A', 'Firma B'], '', { index: 2, total: 3 })
+    expect(prompt).toContain('Stapel 2 von 3')
+    expect(prompt).toContain('genau 2 Unternehmen')
+    expect(prompt).toContain('keine weiteren Unternehmen')
+  })
+
   it('includes the target job in the master prompt when provided', () => {
     const prompt = buildMasterPrompt({ ...EMPTY_PROFILE, targetJob: 'Kauffrau für Büromanagement' })
     expect(prompt).toContain('Kauffrau für Büromanagement')

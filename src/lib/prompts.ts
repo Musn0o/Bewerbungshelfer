@@ -45,13 +45,26 @@ Ausgabe:
 Gib am Ende NUR den Brieftext als reinen Text zurück – kein Markdown, keine Erklärungen, keine Anführungszeichen und keine Kommentare.`
 }
 
+export interface ResearchBatchInfo {
+  index: number
+  total: number
+}
+
 /**
  * Prompt for researching one or more companies. Output is a forgiving tagged block.
  */
-export function buildResearchPrompt(inputLines: string[], targetJob = ''): string {
+export function buildResearchPrompt(
+  inputLines: string[],
+  targetJob = '',
+  batch?: ResearchBatchInfo,
+): string {
   const cleaned = inputLines.map((line) => line.trim()).filter(Boolean)
   const list = cleaned.length > 0 ? cleaned.map((line) => `- ${line}`).join('\n') : '- [Unternehmen]'
   const job = targetJob.trim()
+  const batchInstruction =
+    batch && batch.total > 1
+      ? `Das ist Stapel ${batch.index} von ${batch.total}. Der Stapel enthält genau ${cleaned.length} Unternehmen. Recherchiere ausschließlich diese Unternehmen. Gib genau ${cleaned.length} Blöcke aus und füge keine weiteren Unternehmen hinzu.`
+      : ''
 
   const jobInstruction = job
     ? `Gesuchte Ausbildung: ${job}
@@ -63,6 +76,7 @@ Wichtig: Prüfe für jedes Unternehmen gezielt, ob genau diese Ausbildung (${job
 Unternehmen (eine Zeile pro Betrieb, ggf. mit Ort und Ausbildungsberuf):
 ${list}
 
+${batchInstruction}
 ${jobInstruction}
 
 Regeln:
