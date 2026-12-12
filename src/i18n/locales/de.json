@@ -300,7 +300,10 @@
       "birthDate": "Geburtsdatum",
       "birthDatePlaceholder": "z. B. 03.05.2004",
       "birthPlace": "Geburtsort",
-      "nationality": "Staatsangehörigkeit"
+      "nationality": "Staatsangehörigkeit",
+      "country": "Land",
+      "countryPlaceholder": "z. B. Deutschland",
+      "nationalityHint": "Bitte auf Deutsch eintragen, z. B. Ägyptisch."
     },
     "photo": {
       "title": "Bewerbungsfoto",
@@ -403,14 +406,20 @@
       "modern": "Modern",
       "modernHint": "Dunkelblaue Seitenleiste",
       "executive": "Executive",
-      "executiveHint": "Anthrazitfarbene Abschnittsbalken"
+      "executiveHint": "Anthrazitfarbene Abschnittsbalken",
+      "compact": "Kompakte Dichte",
+      "compactHint": "Kleinere Abstände und 10 pt Text. Wird automatisch genutzt, wenn dadurch eine Seite gespart wird.",
+      "personalSection": "Persönliche Daten separat anzeigen",
+      "personalSectionHint": "Ergänzt einen klassischen Abschnitt „Persönliche Daten“ unter dem Kopfbereich."
     },
     "preview": {
       "title": "Vorschau & Download",
       "intro": "Die Vorschau wird automatisch aktualisiert. Die PDF nutzt eingebettete Schriften und behält auswählbaren Text.",
       "download": "Lebenslauf herunterladen",
       "error": "Die Lebenslauf-Vorschau konnte nicht erstellt werden.",
-      "pageBreak": "Der Lebenslauf umfasst {{count}} Seiten. Einträge werden möglichst nicht getrennt."
+      "pageBreak": "Der Lebenslauf umfasst {{count}} Seiten. Einträge werden möglichst nicht getrennt.",
+      "compactApplied": "Der Kompaktmodus wurde automatisch aktiviert, damit der Lebenslauf kürzer bleibt.",
+      "tooLong": "Dieser Lebenslauf ist länger als 2 Seiten. Probiere die Kompakte Dichte, kürze Stichpunkte oder entferne ältere Einträge."
     },
     "package": {
       "title": "Komplette Bewerbungsmappe",

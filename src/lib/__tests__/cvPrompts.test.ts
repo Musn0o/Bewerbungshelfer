@@ -11,6 +11,8 @@ describe('CV prompts', () => {
     expect(prompt).toContain('Erfinde NIEMALS')
     expect(prompt).toContain('MM/JJJJ')
     expect(prompt).toContain('UNBEKANNT')
+    expect(prompt).toContain('Ägyptisch')
+    expect(prompt).toContain('LAND:')
   })
 
   it('includes current experience in the polish prompt and preserves facts', () => {

@@ -17,6 +17,7 @@ E-MAIL: aylin@example.com
 GEBURTSDATUM: 03.05.2004
 GEBURTSORT: Berlin
 STAATSANGEHOERIGKEIT: türkisch
+LAND: Deutschland
 FUEHRERSCHEIN: B
 
 ===bildung===
@@ -57,6 +58,7 @@ INTERESSEN: Lesen, Schwimmen
     expect(parsed.profile.email).toBe('aylin@example.com')
     expect(parsed.personal.birthDate).toBe('05/2004')
     expect(parsed.personal.nationality).toBe('türkisch')
+    expect(parsed.personal.country).toBe('Deutschland')
     expect(parsed.drivingLicense).toBe('B')
     expect(parsed.education[0]).toMatchObject({
       institution: 'Musterschule Berlin',

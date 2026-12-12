@@ -67,6 +67,7 @@ export interface CvPersonal {
   birthDate: string
   birthPlace: string
   nationality: string
+  country: string
   photoDataUrl: string
 }
 
@@ -103,6 +104,8 @@ export interface CvSkillEntry {
 
 export interface CvData {
   template: CvTemplate
+  compact: boolean
+  showPersonalSection: boolean
   personal: CvPersonal
   education: CvEducationEntry[]
   experience: CvExperienceEntry[]
@@ -181,10 +184,13 @@ export function emptyCvSkill(id: string = newId()): CvSkillEntry {
 export function emptyCv(): CvData {
   return {
     template: 'classic',
+    compact: false,
+    showPersonalSection: false,
     personal: {
       birthDate: '',
       birthPlace: '',
       nationality: '',
+      country: '',
       photoDataUrl: '',
     },
     education: [],

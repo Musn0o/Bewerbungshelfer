@@ -268,6 +268,7 @@ export function LebenslaufTab() {
           birthDate: parsed.personal.birthDate || current.cv.personal.birthDate,
           birthPlace: parsed.personal.birthPlace || current.cv.personal.birthPlace,
           nationality: parsed.personal.nationality || current.cv.personal.nationality,
+          country: parsed.personal.country || current.cv.personal.country,
         },
         education: parsed.education.length > 0 ? parsed.education : current.cv.education,
         experience: parsed.experience.length > 0 ? parsed.experience : current.cv.experience,
@@ -629,6 +630,19 @@ export function LebenslaufTab() {
                   className="input"
                   value={cv.personal.nationality}
                   onChange={(event) => updatePersonal({ nationality: event.target.value })}
+                />
+                <p className="hint mt-1">{t('cv.personal.nationalityHint')}</p>
+              </div>
+              <div>
+                <label className="label" htmlFor="cv-country">
+                  {t('cv.personal.country')} <span className="font-normal">({t('common.optional')})</span>
+                </label>
+                <input
+                  id="cv-country"
+                  className="input"
+                  value={cv.personal.country}
+                  onChange={(event) => updatePersonal({ country: event.target.value })}
+                  placeholder={t('cv.personal.countryPlaceholder')}
                 />
               </div>
             </div>
@@ -1008,6 +1022,32 @@ export function LebenslaufTab() {
                 </label>
               ))}
             </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-600">
+                <input
+                  type="checkbox"
+                  checked={cv.compact}
+                  onChange={(event) => updateCv({ compact: event.target.checked })}
+                  className="h-5 w-5 accent-brand-600"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{t('cv.layout.compact')}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t('cv.layout.compactHint')}</span>
+                </span>
+              </label>
+              <label className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-600">
+                <input
+                  type="checkbox"
+                  checked={cv.showPersonalSection}
+                  onChange={(event) => updateCv({ showPersonalSection: event.target.checked })}
+                  className="h-5 w-5 accent-brand-600"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{t('cv.layout.personalSection')}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{t('cv.layout.personalSectionHint')}</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           <div className="card space-y-3">
@@ -1019,6 +1059,12 @@ export function LebenslaufTab() {
             </div>
             <p className="hint">{t('cv.preview.intro')}</p>
             <PdfPreview bytes={preview?.bytes ?? null} loading={previewLoading} error={previewError} />
+            {preview?.autoCompact && (
+              <Notice tone="info">{t('cv.preview.compactApplied')}</Notice>
+            )}
+            {preview && preview.pageCount > 2 && (
+              <Notice tone="warn">{t('cv.preview.tooLong')}</Notice>
+            )}
             {preview && preview.pageCount > 1 && (
               <Notice tone="info">{t('cv.preview.pageBreak', { count: preview.pageCount })}</Notice>
             )}

@@ -69,6 +69,8 @@ const PERSONAL_KEYS: Record<string, string> = {
   BIRTH_PLACE: 'birthPlace',
   STAATSANGEHOERIGKEIT: 'nationality',
   NATIONALITY: 'nationality',
+  LAND: 'country',
+  COUNTRY: 'country',
   FUEHRERSCHEIN: 'drivingLicense',
   DRIVING_LICENSE: 'drivingLicense',
   SONSTIGE_KENNTNISSE: 'otherSkills',
@@ -321,7 +323,7 @@ export function parseCvImport(text: string): CvParseResult {
 
   const result: CvImport = {
     profile: {},
-    personal: { birthDate: '', birthPlace: '', nationality: '', photoDataUrl: '' },
+    personal: { birthDate: '', birthPlace: '', nationality: '', country: '', photoDataUrl: '' },
     education: [],
     experience: [],
     languages: [],
@@ -345,6 +347,7 @@ export function parseCvImport(text: string): CvParseResult {
       result.personal.birthDate = normalizeCvDate(fields.birthDate ?? '')
       result.personal.birthPlace = fields.birthPlace ?? ''
       result.personal.nationality = fields.nationality ?? ''
+      result.personal.country = fields.country ?? ''
       result.drivingLicense = fields.drivingLicense ?? result.drivingLicense
       result.otherSkills = fields.otherSkills ?? result.otherSkills
       result.interests = fields.interests ?? result.interests

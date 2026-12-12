@@ -60,7 +60,9 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 - Optional application photo with a local 35:45 crop tool; the photo is never uploaded.
 - AI extraction prompt for an existing CV in any language, plus an optional prompt to polish experience bullet points without changing facts.
 - Three A4 layouts — **Classic**, **Modern** and **Executive** — with embedded fonts and selectable text.
-- Automatic reverse-chronological ordering and clean page breaks that keep entries together where possible.
+- Compact 10 pt density, automatic compact fallback when it saves a page, and a warning if a CV still exceeds two pages.
+- Personal data stays in the compact header by default; an optional separate “Persönliche Daten” section is available.
+- Automatic reverse-chronological ordering and clean page breaks that keep single entries together and never leave a section heading stranded at the bottom.
 
 ### Complete application package
 

@@ -152,10 +152,16 @@ function sanitizeCv(raw: unknown): CvData {
       template === 'modern' || template === 'executive' || template === 'classic'
         ? template
         : base.template,
+    compact: typeof raw.compact === 'boolean' ? raw.compact : base.compact,
+    showPersonalSection:
+      typeof raw.showPersonalSection === 'boolean'
+        ? raw.showPersonalSection
+        : base.showPersonalSection,
     personal: {
       birthDate: asString(personal.birthDate),
       birthPlace: asString(personal.birthPlace),
       nationality: asString(personal.nationality),
+      country: asString(personal.country),
       photoDataUrl: asString(personal.photoDataUrl),
     },
     education: Array.isArray(raw.education)

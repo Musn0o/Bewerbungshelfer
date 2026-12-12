@@ -300,7 +300,10 @@
       "birthDate": "Date of birth",
       "birthDatePlaceholder": "e.g. 03.05.2004",
       "birthPlace": "Place of birth",
-      "nationality": "Nationality"
+      "nationality": "Nationality",
+      "country": "Country",
+      "countryPlaceholder": "e.g. Deutschland",
+      "nationalityHint": "Please type in German, e.g. Ägyptisch."
     },
     "photo": {
       "title": "Application photo",
@@ -403,14 +406,20 @@
       "modern": "Modern",
       "modernHint": "Deep blue sidebar",
       "executive": "Executive",
-      "executiveHint": "Anthracite section bars"
+      "executiveHint": "Anthracite section bars",
+      "compact": "Compact density",
+      "compactHint": "Smaller spacing and 10 pt text. Applied automatically when it saves a page.",
+      "personalSection": "Show personal data separately",
+      "personalSectionHint": "Adds a classic “Persönliche Daten” section below the header."
     },
     "preview": {
       "title": "Preview & download",
       "intro": "The preview updates automatically. The PDF uses embedded fonts and keeps text selectable.",
       "download": "Download CV",
       "error": "The CV preview could not be created.",
-      "pageBreak": "The CV uses {{count}} pages. Entries are kept together where possible."
+      "pageBreak": "The CV uses {{count}} pages. Entries are kept together where possible.",
+      "compactApplied": "Compact mode was applied automatically to keep the CV shorter.",
+      "tooLong": "This CV is longer than 2 pages. Try Compact density, shorten bullet points or remove older entries."
     },
     "package": {
       "title": "Complete application package",
