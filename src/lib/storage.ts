@@ -3,10 +3,21 @@ import {
   AppData,
   ApplicationStatus,
   CompanyData,
+  CvData,
+  CvEducationEntry,
+  CvExperienceEntry,
+  CvLanguageEntry,
+  CvSkillEntry,
   EMPTY_PROFILE,
   Profile,
+  STORAGE_SCHEMA_VERSION,
   TrackerEntry,
   emptyCompany,
+  emptyCv,
+  emptyCvEducation,
+  emptyCvExperience,
+  emptyCvLanguage,
+  emptyCvSkill,
   emptyData,
   newId,
 } from './types'
@@ -74,6 +85,108 @@ function sanitizeTrackerEntry(raw: unknown): TrackerEntry | null {
   }
 }
 
+function asStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.map((item) => asString(item).trim()).filter(Boolean)
+  }
+  if (typeof value === 'string') {
+    return value
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^\s*[-*•]\s*/, '').trim())
+      .filter(Boolean)
+  }
+  return []
+}
+
+function sanitizeCvEducation(raw: unknown): CvEducationEntry | null {
+  if (!isObject(raw)) return null
+  const entry = emptyCvEducation(asString(raw.id) || newId())
+  entry.institution = asString(raw.institution)
+  entry.degree = asString(raw.degree)
+  entry.startDate = asString(raw.startDate)
+  entry.endDate = asString(raw.endDate)
+  entry.note = asString(raw.note)
+  return entry.institution || entry.degree || entry.startDate || entry.endDate || entry.note
+    ? entry
+    : null
+}
+
+function sanitizeCvExperience(raw: unknown): CvExperienceEntry | null {
+  if (!isObject(raw)) return null
+  const entry = emptyCvExperience(asString(raw.id) || newId())
+  entry.employer = asString(raw.employer)
+  entry.role = asString(raw.role)
+  entry.startDate = asString(raw.startDate)
+  entry.endDate = asString(raw.endDate)
+  const bullets = asStringArray(raw.bullets)
+  entry.bullets = bullets.length > 0 ? bullets : ['']
+  return entry.employer || entry.role || entry.startDate || entry.endDate || bullets.length > 0
+    ? entry
+    : null
+}
+
+function sanitizeCvLanguage(raw: unknown): CvLanguageEntry | null {
+  if (!isObject(raw)) return null
+  const entry = emptyCvLanguage(asString(raw.id) || newId())
+  entry.name = asString(raw.name)
+  entry.level = asString(raw.level)
+  entry.certificate = asString(raw.certificate)
+  return entry.name || entry.level || entry.certificate ? entry : null
+}
+
+function sanitizeCvSkill(raw: unknown): CvSkillEntry | null {
+  if (!isObject(raw)) return null
+  const entry = emptyCvSkill(asString(raw.id) || newId())
+  entry.name = asString(raw.name)
+  entry.level = asString(raw.level)
+  return entry.name || entry.level ? entry : null
+}
+
+function sanitizeCv(raw: unknown): CvData {
+  const base = emptyCv()
+  if (!isObject(raw)) return base
+  const personal = isObject(raw.personal) ? raw.personal : {}
+  const template = asString(raw.template)
+  return {
+    template:
+      template === 'modern' || template === 'executive' || template === 'classic'
+        ? template
+        : base.template,
+    personal: {
+      birthDate: asString(personal.birthDate),
+      birthPlace: asString(personal.birthPlace),
+      nationality: asString(personal.nationality),
+      photoDataUrl: asString(personal.photoDataUrl),
+    },
+    education: Array.isArray(raw.education)
+      ? raw.education
+          .map(sanitizeCvEducation)
+          .filter((entry): entry is CvEducationEntry => entry !== null)
+      : [],
+    experience: Array.isArray(raw.experience)
+      ? raw.experience
+          .map(sanitizeCvExperience)
+          .filter((entry): entry is CvExperienceEntry => entry !== null)
+      : [],
+    languages: Array.isArray(raw.languages)
+      ? raw.languages
+          .map(sanitizeCvLanguage)
+          .filter((entry): entry is CvLanguageEntry => entry !== null)
+      : [],
+    skills: Array.isArray(raw.skills)
+      ? raw.skills
+          .map(sanitizeCvSkill)
+          .filter((entry): entry is CvSkillEntry => entry !== null)
+      : [],
+    drivingLicense: asString(raw.drivingLicense),
+    otherSkills: asString(raw.otherSkills),
+    interests: asString(raw.interests),
+    closingPlace: asString(raw.closingPlace),
+    closingDate: asString(raw.closingDate, base.closingDate),
+    signatureDataUrl: asString(raw.signatureDataUrl),
+  }
+}
+
 export function sanitizeLoadedData(raw: unknown): AppData {
   const base = emptyData()
   if (!isObject(raw)) return base
@@ -101,11 +214,13 @@ export function sanitizeLoadedData(raw: unknown): AppData {
     : base.letter
 
   return {
+    schemaVersion: STORAGE_SCHEMA_VERSION,
     profile: sanitizeProfile(raw.profile),
     masterLetter: asString(raw.masterLetter),
     companies,
     tracker,
     letter,
+    cv: sanitizeCv(raw.cv),
   }
 }
 
@@ -149,7 +264,7 @@ export function clearData(): void {
 
 export interface BackupFile {
   app: 'Bewerbungshelfer'
-  version: 1
+  version: number
   exportedAt: string
   data: AppData
 }
@@ -157,7 +272,7 @@ export interface BackupFile {
 export function buildBackup(data: AppData): BackupFile {
   return {
     app: 'Bewerbungshelfer',
-    version: 1,
+    version: STORAGE_SCHEMA_VERSION,
     exportedAt: new Date().toISOString(),
     data,
   }

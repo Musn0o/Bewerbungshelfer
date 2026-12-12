@@ -61,12 +61,71 @@ export interface LetterSettings {
   senderAlign: SenderAlign
 }
 
+export type CvTemplate = 'classic' | 'modern' | 'executive'
+
+export interface CvPersonal {
+  birthDate: string
+  birthPlace: string
+  nationality: string
+  photoDataUrl: string
+}
+
+export interface CvEducationEntry {
+  id: string
+  institution: string
+  degree: string
+  startDate: string
+  endDate: string
+  note: string
+}
+
+export interface CvExperienceEntry {
+  id: string
+  employer: string
+  role: string
+  startDate: string
+  endDate: string
+  bullets: string[]
+}
+
+export interface CvLanguageEntry {
+  id: string
+  name: string
+  level: string
+  certificate: string
+}
+
+export interface CvSkillEntry {
+  id: string
+  name: string
+  level: string
+}
+
+export interface CvData {
+  template: CvTemplate
+  personal: CvPersonal
+  education: CvEducationEntry[]
+  experience: CvExperienceEntry[]
+  languages: CvLanguageEntry[]
+  skills: CvSkillEntry[]
+  drivingLicense: string
+  otherSkills: string
+  interests: string
+  closingPlace: string
+  closingDate: string
+  signatureDataUrl: string
+}
+
+export const STORAGE_SCHEMA_VERSION = 2
+
 export interface AppData {
+  schemaVersion: number
   profile: Profile
   masterLetter: string
   companies: CompanyData[]
   tracker: TrackerEntry[]
   letter: LetterSettings
+  cv: CvData
 }
 
 export const EMPTY_PROFILE: Profile = {
@@ -96,8 +155,54 @@ export function emptyCompany(id: string = newId()): CompanyData {
   }
 }
 
+function todayIso(): string {
+  const now = new Date()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${now.getFullYear()}-${month}-${day}`
+}
+
+export function emptyCvEducation(id: string = newId()): CvEducationEntry {
+  return { id, institution: '', degree: '', startDate: '', endDate: '', note: '' }
+}
+
+export function emptyCvExperience(id: string = newId()): CvExperienceEntry {
+  return { id, employer: '', role: '', startDate: '', endDate: '', bullets: [''] }
+}
+
+export function emptyCvLanguage(id: string = newId()): CvLanguageEntry {
+  return { id, name: '', level: '', certificate: '' }
+}
+
+export function emptyCvSkill(id: string = newId()): CvSkillEntry {
+  return { id, name: '', level: '' }
+}
+
+export function emptyCv(): CvData {
+  return {
+    template: 'classic',
+    personal: {
+      birthDate: '',
+      birthPlace: '',
+      nationality: '',
+      photoDataUrl: '',
+    },
+    education: [],
+    experience: [],
+    languages: [],
+    skills: [],
+    drivingLicense: '',
+    otherSkills: '',
+    interests: '',
+    closingPlace: '',
+    closingDate: todayIso(),
+    signatureDataUrl: '',
+  }
+}
+
 export function emptyData(): AppData {
   return {
+    schemaVersion: STORAGE_SCHEMA_VERSION,
     profile: { ...EMPTY_PROFILE },
     masterLetter: '',
     companies: [],
@@ -107,6 +212,7 @@ export function emptyData(): AppData {
       signatureDataUrl: '',
       senderAlign: 'left',
     },
+    cv: emptyCv(),
   }
 }
 
