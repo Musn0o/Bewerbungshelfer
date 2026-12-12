@@ -562,9 +562,17 @@ function drawPersonalSection(writer: CvWriter, cv: CvData): void {
 }
 
 function drawEducation(writer: CvWriter, cv: CvData): void {
-  if (cv.education.length === 0) return
+  const entries = cv.education.filter(
+    (entry) =>
+      entry.institution.trim() ||
+      entry.degree.trim() ||
+      entry.startDate.trim() ||
+      entry.endDate.trim() ||
+      entry.note.trim(),
+  )
+  if (entries.length === 0) return
   writer.sectionTitle('Schulbildung & Studium')
-  for (const entry of sortCvEntries(cv.education)) {
+  for (const entry of sortCvEntries(entries)) {
     writer.entry(
       dateRange(entry.startDate, entry.endDate),
       entry.degree || entry.institution,
@@ -577,9 +585,17 @@ function drawEducation(writer: CvWriter, cv: CvData): void {
 }
 
 function drawExperience(writer: CvWriter, cv: CvData): void {
-  if (cv.experience.length === 0) return
+  const entries = cv.experience.filter(
+    (entry) =>
+      entry.employer.trim() ||
+      entry.role.trim() ||
+      entry.startDate.trim() ||
+      entry.endDate.trim() ||
+      entry.bullets.some((bullet) => bullet.trim()),
+  )
+  if (entries.length === 0) return
   writer.sectionTitle('Berufserfahrung, Praktika & Ehrenamt')
-  for (const entry of sortCvEntries(cv.experience)) {
+  for (const entry of sortCvEntries(entries)) {
     writer.entry(
       dateRange(entry.startDate, entry.endDate),
       entry.role || entry.employer,

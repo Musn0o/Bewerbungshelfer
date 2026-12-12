@@ -5,8 +5,8 @@
     "privacyBanner": "Deine Dateien verlassen dieses Gerät nie.",
     "privacyShort": "100 % im Browser. Keine Uploads. Keine Anmeldung.",
     "howItWorksTitle": "Wie funktioniert das?",
-    "howItWorks": "Du füllst dein Profil aus und kopierst einen fertigen Prompt in deinen KI-Chatbot (z. B. ChatGPT, Claude oder Gemini). Die KI schreibt dein Anschreiben, du fügst den Text hier ein. Danach erzeugt die App ein sauberes PDF und kann alle Unterlagen zu einer Bewerbungsmappe zusammenführen.",
-    "example": "Beispiel: Profil ausfüllen → Prompt kopieren → Antwort einfügen → PDF herunterladen.",
+    "howItWorks": "Fülle dein Profil aus und kopiere fertige Prompts in deinen eigenen KI-Chatbot (z. B. ChatGPT, Claude oder Gemini). Nutze die KI für dein Anschreiben oder um einen vorhandenen Lebenslauf zu übernehmen, und füge die Antwort hier ein. Die App erstellt saubere PDFs für Anschreiben und Lebenslauf und kann alles zu einer Bewerbungsmappe zusammenführen.",
+    "example": "Beispiel: Profil → Prompt → Antwort einfügen → prüfen → Lebenslauf, Anschreiben oder komplette Mappe herunterladen.",
     "footer": "Bewerbungshelfer ist kostenlos und werbefrei. Kein Backend, keine Konten, keine Analyse deiner Daten.",
     "darkMode": "Dunkelmodus",
     "lightMode": "Hellmodus"
@@ -16,7 +16,8 @@
     "combiner": "PDF-Kombinierer",
     "tracker": "Bewerbungsliste",
     "privacy": "Datenschutz",
-    "menu": "Menü"
+    "menu": "Menü",
+    "lebenslauf": "Lebenslauf"
   },
   "lang": {
     "label": "Sprache",
@@ -281,5 +282,149 @@
   "video": {
     "title": "Video-Anleitung",
     "watch": "Video auf YouTube ansehen"
+  },
+  "cv": {
+    "title": "Lebenslauf",
+    "intro": "Erstelle einen tabellarischen Lebenslauf für deine Ausbildungsbewerbung. Deine Profildaten werden mit dem Anschreiben geteilt.",
+    "steps": {
+      "personal": "Persönliche Daten",
+      "education": "Schule & Studium",
+      "experience": "Erfahrung",
+      "skills": "Kenntnisse & Interessen",
+      "preview": "Vorschau & Export"
+    },
+    "personal": {
+      "title": "Persönliche Daten",
+      "intro": "Diese Angaben erscheinen im Kopf deines Lebenslaufs.",
+      "shared": "Name, Adresse, Telefon und E-Mail werden mit dem Anschreiben geteilt.",
+      "birthDate": "Geburtsdatum",
+      "birthDatePlaceholder": "z. B. 03.05.2004",
+      "birthPlace": "Geburtsort",
+      "nationality": "Staatsangehörigkeit"
+    },
+    "photo": {
+      "title": "Bewerbungsfoto",
+      "hint": "Optional. Zuschneiden im Porträtformat 35:45.",
+      "upload": "Foto hochladen",
+      "change": "Foto ändern",
+      "remove": "Foto entfernen",
+      "zoom": "Zoom",
+      "horizontal": "Horizontal",
+      "vertical": "Vertikal",
+      "apply": "Zuschnitt übernehmen",
+      "note": "Ein Foto ist in Deutschland optional. Es wird lokal verarbeitet und nur auf diesem Gerät gespeichert.",
+      "errorType": "Bitte wähle ein PNG- oder JPG-Bild.",
+      "errorSize": "Das Bild ist zu groß.",
+      "errorRead": "Das Bild konnte nicht gelesen werden."
+    },
+    "education": {
+      "title": "Schulbildung & Studium",
+      "intro": "Trage zuerst deine Schulbildung ein. Ausbildungsbewerber sind oft Schulabgänger.",
+      "add": "Bildung hinzufügen",
+      "empty": "Noch keine Bildungseinträge.",
+      "entry": "Bildung {{number}}",
+      "institution": "Institution",
+      "degree": "Abschluss / Qualifikation",
+      "start": "Von (MM/JJJJ)",
+      "end": "Bis (MM/JJJJ oder heute)",
+      "note": "Hinweis / Note (optional)",
+      "notePlaceholder": "z. B. Note 2,1"
+    },
+    "experience": {
+      "title": "Berufserfahrung, Praktika & Ehrenamt",
+      "intro": "Einträge können in beliebiger Reihenfolge erfasst werden; die PDF sortiert sie rückwärts chronologisch.",
+      "add": "Eintrag hinzufügen",
+      "empty": "Noch keine Erfahrungseinträge.",
+      "entry": "Eintrag {{number}}",
+      "employer": "Arbeitgeber",
+      "role": "Rolle",
+      "start": "Von (MM/JJJJ)",
+      "end": "Bis (MM/JJJJ oder heute)",
+      "bullets": "Stichpunkte (einer pro Zeile)",
+      "bulletsHint": "Verwende 2–4 kurze, konkrete Stichpunkte pro Eintrag.",
+      "bulletsPlaceholder": "z. B. Kundengespräche geführt\nWarenbestand geprüft"
+    },
+    "skills": {
+      "languagesTitle": "Sprachen",
+      "languagesIntro": "Trage Sprachen mit Niveau und Zertifikat ein.",
+      "addLanguage": "Sprache hinzufügen",
+      "noLanguages": "Noch keine Sprachen.",
+      "languageEntry": "Sprache {{number}}",
+      "language": "Sprache",
+      "level": "Niveau",
+      "certificate": "Zertifikat",
+      "skillsTitle": "EDV- / Softwarekenntnisse",
+      "skillsIntro": "Trage Software, Tools oder andere technische Kenntnisse ein.",
+      "addSkill": "Kenntnis hinzufügen",
+      "noSkills": "Noch keine Kenntnisse.",
+      "skillEntry": "Kenntnis {{number}}",
+      "skill": "Kenntnis",
+      "levelPlaceholder": "z. B. fortgeschritten",
+      "otherTitle": "Führerschein & sonstige Kenntnisse",
+      "driving": "Führerschein (optional)",
+      "other": "Sonstige Kenntnisse (optional)",
+      "interests": "Interessen / Hobbys (optional)"
+    },
+    "validation": {
+      "emptyEntry": "Dieser Eintrag ist noch leer. Fülle ihn aus oder entferne ihn.",
+      "dateRange": "Das Enddatum liegt vor dem Startdatum.",
+      "dateRangeHint": "Bitte prüfe die Zeiträume deiner Einträge."
+    },
+    "ai": {
+      "extractTitle": "KI-Hilfe: aus meinem vorhandenen Lebenslauf übernehmen",
+      "extractIntro": "Kopiere diesen Prompt in deinen eigenen KI-Chatbot und füge danach deinen alten Lebenslauf oder deine Notizen ein. Die KI liefert markierten Text, den du hier zur Prüfung einfügst.",
+      "copyExtract": "Extraktions-Prompt kopieren",
+      "pasteLabel": "Markierte KI-Antwort hier einfügen",
+      "apply": "Formular aus KI-Antwort füllen",
+      "imported": "{{education}} Bildung, {{experience}} Erfahrung, {{languages}} Sprachen und {{skills}} Kenntnisse übernommen. Bitte prüfe alle Felder.",
+      "none": "Es konnten keine nutzbaren Lebenslaufdaten erkannt werden. Prüfe die Blöcke ===LEBENSLAUF=== … ===ENDE===.",
+      "polishTitle": "KI-Hilfe: Stichpunkte verbessern",
+      "polishIntro": "Kopiere diesen Prompt mit deiner aktuellen Berufserfahrung in deinen KI-Chatbot. Füge die markierte Antwort zurück ein, um die Formulierungen zu verbessern, ohne Fakten zu ändern.",
+      "copyPolish": "Verbesserungs-Prompt kopieren",
+      "polishApply": "Verbesserte Stichpunkte übernehmen",
+      "polishDone": "{{count}} Erfahrungseinträge aktualisiert. Prüfe die Fakten.",
+      "polishNone": "In der Antwort wurden keine Erfahrungseinträge erkannt.",
+      "warning": "Die KI kann Fehler machen: Prüfe Daten, Namen und Zertifikate, bevor du die PDF erstellst."
+    },
+    "closing": {
+      "title": "Abschluss & Unterschrift",
+      "place": "Ort",
+      "date": "Datum",
+      "signature": "Unterschrift (optional)",
+      "signatureHint": "PNG oder JPG, max. 1 MB. Die Unterschrift wird nur im Lebenslauf verwendet.",
+      "signatureRemove": "Unterschrift entfernen",
+      "signatureTooLarge": "Bitte wähle ein PNG/JPG bis 1 MB."
+    },
+    "layout": {
+      "title": "Layout",
+      "intro": "Wähle ein Lebenslauf-Layout. Classic, Modern und Executive sind A4 mit auswählbarem Text.",
+      "classic": "Classic",
+      "classicHint": "Klares Schwarz-Weiß-Layout",
+      "modern": "Modern",
+      "modernHint": "Dunkelblaue Seitenleiste",
+      "executive": "Executive",
+      "executiveHint": "Anthrazitfarbene Abschnittsbalken"
+    },
+    "preview": {
+      "title": "Vorschau & Download",
+      "intro": "Die Vorschau wird automatisch aktualisiert. Die PDF nutzt eingebettete Schriften und behält auswählbaren Text.",
+      "download": "Lebenslauf herunterladen",
+      "error": "Die Lebenslauf-Vorschau konnte nicht erstellt werden.",
+      "pageBreak": "Der Lebenslauf umfasst {{count}} Seiten. Einträge werden möglichst nicht getrennt."
+    },
+    "package": {
+      "title": "Komplette Bewerbungsmappe",
+      "intro": "Erstellt pro Firma eine Mappe: zuerst Anschreiben, dann dieser Lebenslauf, dann deine Anhänge. Bei mehreren Firmen erhältst du eine ZIP-Datei.",
+      "addAttachments": "Anhänge hinzufügen",
+      "attachmentCount": "{{count}} Anhänge",
+      "needCompanies": "Füge zuerst im Anschreiben-Tab mindestens eine Firma hinzu.",
+      "needLetter": "Erstelle zuerst ein Musterschreiben, damit die Mappe ein Anschreiben enthalten kann.",
+      "create": "{{count}} Mappe(n) erstellen",
+      "progress": "Mappen werden erstellt … {{percent}} %",
+      "doneOne": "Deine komplette Bewerbungs-PDF ist fertig.",
+      "doneBatch": "{{count}} Bewerbungsmappen wurden als ZIP heruntergeladen.",
+      "error": "Die Mappe konnte nicht erstellt werden.",
+      "compressionFailed": "Die Mappe wurde erstellt, aber die Komprimierung ist bei mindestens einer Datei fehlgeschlagen."
+    }
   }
 }

@@ -6,6 +6,9 @@ import { AnschreibenTab } from './tabs/AnschreibenTab'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { useAppData } from './state/AppDataContext'
 
+const LebenslaufTab = lazy(() =>
+  import('./tabs/LebenslaufTab').then((module) => ({ default: module.LebenslaufTab })),
+)
 const CombinerTab = lazy(() =>
   import('./tabs/CombinerTab').then((module) => ({ default: module.CombinerTab })),
 )
@@ -13,7 +16,7 @@ const TrackerTab = lazy(() =>
   import('./tabs/TrackerTab').then((module) => ({ default: module.TrackerTab })),
 )
 
-const VALID_TABS: Tab[] = ['anschreiben', 'combiner', 'tracker', 'privacy']
+const VALID_TABS: Tab[] = ['anschreiben', 'lebenslauf', 'combiner', 'tracker', 'privacy']
 
 function parseHash(): Tab {
   const hash = window.location.hash.replace(/^#\/?/, '') as Tab
@@ -83,6 +86,7 @@ export default function App() {
           }
         >
           {tab === 'anschreiben' && <AnschreibenTab />}
+          {tab === 'lebenslauf' && <LebenslaufTab />}
           {tab === 'combiner' && <CombinerTab />}
           {tab === 'tracker' && <TrackerTab />}
         </Suspense>

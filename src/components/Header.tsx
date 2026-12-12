@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGS, type Lang } from '../i18n'
 
-export type Tab = 'anschreiben' | 'combiner' | 'tracker' | 'privacy'
+export type Tab = 'anschreiben' | 'lebenslauf' | 'combiner' | 'tracker' | 'privacy'
 
 interface HeaderProps {
   tab: Tab
@@ -16,6 +16,7 @@ export function Header({ tab, onNavigate, dark, onToggleTheme }: HeaderProps) {
 
   const navItems: Array<{ id: Tab; label: string }> = [
     { id: 'anschreiben', label: t('nav.anschreiben') },
+    { id: 'lebenslauf', label: t('nav.lebenslauf') },
     { id: 'combiner', label: t('nav.combiner') },
     { id: 'tracker', label: t('nav.tracker') },
     { id: 'privacy', label: t('nav.privacy') },

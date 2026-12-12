@@ -5,8 +5,8 @@
     "privacyBanner": "Your files never leave this device.",
     "privacyShort": "100% in your browser. No uploads. No sign-up.",
     "howItWorksTitle": "How does this work?",
-    "howItWorks": "Fill in your profile and copy a ready-made prompt into your AI chatbot (e.g. ChatGPT, Claude or Gemini). The AI writes your cover letter and you paste the text here. The app then creates a clean PDF and can combine all documents into one application file.",
-    "example": "Example: fill in profile → copy prompt → paste answer → download PDF.",
+    "howItWorks": "Fill in your profile and copy ready-made prompts into your own AI chatbot (e.g. ChatGPT, Claude or Gemini). Use the AI to write your cover letter or extract an existing CV, then paste the answer here. The app creates clean PDFs for the letter and CV, and can combine everything into one application package.",
+    "example": "Example: profile → prompt → paste answer → review → download CV, cover letter or complete package.",
     "footer": "Application Helper is free and ad-free. No backend, no accounts, no analysis of your data.",
     "darkMode": "Dark mode",
     "lightMode": "Light mode"
@@ -16,7 +16,8 @@
     "combiner": "PDF combiner",
     "tracker": "Application list",
     "privacy": "Privacy",
-    "menu": "Menu"
+    "menu": "Menu",
+    "lebenslauf": "CV"
   },
   "lang": {
     "label": "Language",
@@ -281,5 +282,149 @@
   "video": {
     "title": "Video tutorial",
     "watch": "Watch video on YouTube"
+  },
+  "cv": {
+    "title": "CV",
+    "intro": "Build a tabular CV for your Ausbildung application. Your profile details are shared with the cover letter tab.",
+    "steps": {
+      "personal": "Personal details",
+      "education": "School & studies",
+      "experience": "Experience",
+      "skills": "Skills & interests",
+      "preview": "Preview & export"
+    },
+    "personal": {
+      "title": "Personal details",
+      "intro": "These details appear in the header of your CV.",
+      "shared": "Name, address, phone and email are shared with the cover letter tab.",
+      "birthDate": "Date of birth",
+      "birthDatePlaceholder": "e.g. 03.05.2004",
+      "birthPlace": "Place of birth",
+      "nationality": "Nationality"
+    },
+    "photo": {
+      "title": "Application photo",
+      "hint": "Optional. Crop to a 35:45 portrait ratio.",
+      "upload": "Upload photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "zoom": "Zoom",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "apply": "Apply crop",
+      "note": "A photo is optional in Germany. It is processed locally and stored only on this device.",
+      "errorType": "Please choose a PNG or JPG image.",
+      "errorSize": "The image is too large.",
+      "errorRead": "The image could not be read."
+    },
+    "education": {
+      "title": "School education & studies",
+      "intro": "Add your school education first. Ausbildung applicants are often school leavers.",
+      "add": "Add education",
+      "empty": "No education entries yet.",
+      "entry": "Education {{number}}",
+      "institution": "Institution",
+      "degree": "Degree / qualification",
+      "start": "From (MM/YYYY)",
+      "end": "To (MM/YYYY or today)",
+      "note": "Note / grade (optional)",
+      "notePlaceholder": "e.g. grade 2.1"
+    },
+    "experience": {
+      "title": "Work experience, internships & volunteering",
+      "intro": "Add entries in any order; the PDF sorts them reverse-chronologically.",
+      "add": "Add entry",
+      "empty": "No experience entries yet.",
+      "entry": "Entry {{number}}",
+      "employer": "Employer",
+      "role": "Role",
+      "start": "From (MM/YYYY)",
+      "end": "To (MM/YYYY or today)",
+      "bullets": "Bullet points (one per line)",
+      "bulletsHint": "Use 2–4 short, concrete bullet points per entry.",
+      "bulletsPlaceholder": "e.g. Served customers\nChecked inventory"
+    },
+    "skills": {
+      "languagesTitle": "Languages",
+      "languagesIntro": "Add languages with level and certificate name where available.",
+      "addLanguage": "Add language",
+      "noLanguages": "No languages added yet.",
+      "languageEntry": "Language {{number}}",
+      "language": "Language",
+      "level": "Level",
+      "certificate": "Certificate",
+      "skillsTitle": "IT / software skills",
+      "skillsIntro": "Add software, tools or other technical skills.",
+      "addSkill": "Add skill",
+      "noSkills": "No skills added yet.",
+      "skillEntry": "Skill {{number}}",
+      "skill": "Skill",
+      "levelPlaceholder": "e.g. advanced",
+      "otherTitle": "Driving licence & other skills",
+      "driving": "Driving licence (optional)",
+      "other": "Other skills (optional)",
+      "interests": "Interests / hobbies (optional)"
+    },
+    "validation": {
+      "emptyEntry": "This entry is still empty. Fill it in or remove it.",
+      "dateRange": "The end date is before the start date.",
+      "dateRangeHint": "Please check the date ranges in your entries."
+    },
+    "ai": {
+      "extractTitle": "AI help: extract from my existing CV",
+      "extractIntro": "Copy this prompt into your own AI chatbot, then paste your old CV or notes after it. The AI returns tagged text that you paste here for review.",
+      "copyExtract": "Copy extraction prompt",
+      "pasteLabel": "Paste the AI's tagged answer here",
+      "apply": "Fill form from AI answer",
+      "imported": "Imported {{education}} education, {{experience}} experience, {{languages}} languages and {{skills}} skills. Please check every field.",
+      "none": "No usable CV data was recognised. Check the ===LEBENSLAUF=== … ===ENDE=== blocks.",
+      "polishTitle": "AI help: polish my bullet points",
+      "polishIntro": "Copy this prompt with your current experience into your AI chatbot. Paste the tagged answer back to improve the wording without changing facts.",
+      "copyPolish": "Copy polish prompt",
+      "polishApply": "Apply polished bullets",
+      "polishDone": "Updated {{count}} experience entries. Check the facts.",
+      "polishNone": "No experience entries were recognised in the answer.",
+      "warning": "AI can make mistakes: check dates, names and certificates before creating the PDF."
+    },
+    "closing": {
+      "title": "Closing & signature",
+      "place": "Place",
+      "date": "Date",
+      "signature": "Signature image (optional)",
+      "signatureHint": "PNG or JPG, max. 1 MB. The signature is used only in the CV.",
+      "signatureRemove": "Remove signature",
+      "signatureTooLarge": "Please choose a PNG/JPG up to 1 MB."
+    },
+    "layout": {
+      "title": "Layout",
+      "intro": "Choose a CV layout. Classic, Modern and Executive are all A4 with selectable text.",
+      "classic": "Classic",
+      "classicHint": "Clean black-and-white layout",
+      "modern": "Modern",
+      "modernHint": "Deep blue sidebar",
+      "executive": "Executive",
+      "executiveHint": "Anthracite section bars"
+    },
+    "preview": {
+      "title": "Preview & download",
+      "intro": "The preview updates automatically. The PDF uses embedded fonts and keeps text selectable.",
+      "download": "Download CV",
+      "error": "The CV preview could not be created.",
+      "pageBreak": "The CV uses {{count}} pages. Entries are kept together where possible."
+    },
+    "package": {
+      "title": "Complete application package",
+      "intro": "Creates one package per company: cover letter first, then this CV, then your attachments. With several companies you receive a ZIP.",
+      "addAttachments": "Add attachments",
+      "attachmentCount": "{{count}} attachments",
+      "needCompanies": "Add at least one company in the cover letter tab first.",
+      "needLetter": "Create a master cover letter first so the package can include an Anschreiben.",
+      "create": "Create {{count}} package(s)",
+      "progress": "Creating packages … {{percent}}%",
+      "doneOne": "Your complete application PDF is ready.",
+      "doneBatch": "{{count}} application packages were downloaded as a ZIP.",
+      "error": "The package could not be created.",
+      "compressionFailed": "The package was created, but compression failed for at least one file."
+    }
   }
 }
