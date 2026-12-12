@@ -269,7 +269,7 @@
     "lead": "Application Helper runs entirely in your browser.",
     "p1": "Your files, profile and applications are never sent to a server. There is no backend, no database and no sign-up.",
     "p2": "The only external requests happen when loading the app itself (e.g. this website's JavaScript files), when loading the optional YouTube video tutorial (youtube-nocookie.com) if you open the how-it-works section, and – if you choose to – when opening a source URL suggested by an AI.",
-    "p3": "Your data is stored in your browser's local storage (localStorage). You can export or delete it at any time.",
+    "p3": "Your data – including your CV and optional photo – is stored in your browser's local storage (localStorage). You can export or delete it at any time.",
     "p4": "If you use an AI chatbot such as ChatGPT, Claude or Gemini, that provider's privacy policy applies. Copying a prompt is the only data exchange.",
     "p5": "No analytics or advertising services are used.",
     "back": "Back to the app"
@@ -397,7 +397,7 @@
     },
     "layout": {
       "title": "Layout",
-      "intro": "Choose a CV layout. Classic, Modern and Executive are all A4 with selectable text.",
+      "intro": "Choose a CV layout. Classic, Modern and Executive are all A4 with selectable text. The cover letter keeps its DIN 5008 layout.",
       "classic": "Classic",
       "classicHint": "Clean black-and-white layout",
       "modern": "Modern",

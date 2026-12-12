@@ -11,13 +11,13 @@
 
 ## What is it?
 
-Bewerbungshelfer helps you apply for an **Ausbildung** in Germany without wrestling with formatting or expensive software. It writes a properly formatted German cover letter (Anschreiben), combines your CV and certificates into one PDF, compresses large files, and keeps track of every application.
+Bewerbungshelfer helps you apply for an **Ausbildung** in Germany without wrestling with formatting or expensive software. It writes a properly formatted German cover letter (Anschreiben), builds a tabular CV (Lebenslauf), combines everything with your certificates into one PDF, compresses large files, and keeps track of every application.
 
 You do not need an account, an API key, or any technical knowledge. Everything runs in your browser — your documents are never uploaded to a server.
 
 ## Auf Deutsch
 
-Bewerbungshelfer hilft dir bei der Bewerbung um einen Ausbildungsplatz – kostenlos und ohne Anmeldung. Die App erstellt ein korrekt formatiertes deutsches Anschreiben, führt Anschreiben, Lebenslauf und Zeugnisse zu einer PDF zusammen, komprimiert große Dateien und verwaltet deine Bewerbungen. Alle Daten bleiben in deinem Browser und werden nicht hochgeladen. Eine Video-Anleitung findest du unten.
+Bewerbungshelfer hilft dir bei der Bewerbung um einen Ausbildungsplatz – kostenlos und ohne Anmeldung. Die App erstellt ein korrekt formatiertes deutsches Anschreiben und einen tabellarischen Lebenslauf, führt beides mit deinen Zeugnissen zu einer PDF zusammen, komprimiert große Dateien und verwaltet deine Bewerbungen. Alle Daten bleiben in deinem Browser und werden nicht hochgeladen. Eine Video-Anleitung findest du unten.
 
 ## Video tutorial
 
@@ -32,10 +32,15 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 | ![Company research shown as editable cards](docs/screenshots/anschreiben-firmen.webp) | ![Generated German cover letter in the PDF preview](docs/screenshots/anschreiben-vorschau.webp) |
 | *Research companies and edit the results* | *Review the generated Anschreiben* |
 
-| PDF combiner | Application tracker |
+| Lebenslauf form | CV preview |
 | :---: | :---: |
-| ![Three application PDFs ready to be merged and compressed](docs/screenshots/pdf-kombinierer.webp) | ![Application tracker with statuses, links and notes](docs/screenshots/bewerbungsliste.webp) |
-| *Merge, reorder and compress documents* | *Track every application in one place* |
+| ![CV form with personal details and shared profile data](docs/screenshots/lebenslauf-form.webp) | ![A generated tabular CV in the PDF preview](docs/screenshots/lebenslauf-vorschau.webp) |
+| *Fill in school, experience and skills once* | *Preview the generated CV and complete package* |
+
+| AI CV helper | Application tracker |
+| :---: | :---: |
+| ![AI helper prompt for improving CV bullet points](docs/screenshots/lebenslauf-ki-hilfe.webp) | ![Application tracker with statuses, links and notes](docs/screenshots/bewerbungsliste.webp) |
+| *Copy-paste AI help for busy bullet points* | *Track every application in one place* |
 
 ## Features
 
@@ -47,6 +52,22 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 - DIN 5008 Form-B-style layout with sender and recipient blocks, date, subject, salutation, closing, signature and enclosures.
 - Live PDF preview, one-page overflow warning, per-company download and all letters as a ZIP.
 - Embedded Liberation Sans font with correct German umlauts and `ß`; text stays selectable.
+
+### Lebenslauf (CV)
+
+- Guided CV flow with shared profile data: nothing is typed twice.
+- School education, studies, work experience, internships, volunteering, languages, IT skills, driving licence and interests.
+- Optional application photo with a local 35:45 crop tool; the photo is never uploaded.
+- AI extraction prompt for an existing CV in any language, plus an optional prompt to polish experience bullet points without changing facts.
+- Three A4 layouts — **Classic**, **Modern** and **Executive** — with embedded fonts and selectable text.
+- Automatic reverse-chronological ordering and clean page breaks that keep entries together where possible.
+
+### Complete application package
+
+- Creates the full Bewerbungsmappe: **Anschreiben → Lebenslauf → attachments**.
+- For several companies, generates one package per company and downloads them as a ZIP.
+- Adds the generated applications to the tracker automatically.
+- Reuses the PDF combiner's attachment handling, ordering hint and compression targets.
 
 ### PDF combiner and compressor
 
@@ -74,15 +95,18 @@ Watch on YouTube: <https://youtu.be/iYjAwfZAKuY>
 
 1. **Fill in your profile** and paste a master cover letter — or copy the built-in prompt into ChatGPT, Claude or Gemini and paste the result back.
 2. **Research companies** by pasting one or more names. Lists above 10 are split into batches; copy one research prompt at a time, paste each answer back, and the app adds the results as editable cards.
-3. **Check the preview** and download individual cover letters or all of them as a ZIP.
-4. **Combine, compress, done** — merge your letter, CV and certificates into one PDF, then track the application in the built-in list.
+3. **Build your CV** in the Lebenslauf tab. The profile details are shared automatically; use the optional AI prompt to extract an old CV, then review every field.
+4. **Check the previews** and download the cover letter, CV or complete package.
+5. **Combine, compress, done** — merge letter, CV and certificates into one application PDF, then track it in the built-in list.
+
+> Bewerbungshelfer now includes the CV workflow and replaces the earlier LebenslaufPro prototype. No API key or external service is required.
 
 ## Privacy
 
 Bewerbungshelfer is privacy-first by design. All PDF generation, merging, compression and data storage happen **locally in your browser**.
 
 - No files are uploaded, no accounts are created, and no tracking or analytics are used.
-- Your profile, letters, companies and applications are stored in `localStorage` on your device.
+- Your profile, letters, CV, photo, companies and applications are stored in `localStorage` on your device.
 - Use **Export backup** to save a JSON file and **Import backup** to restore it later; **Delete all my data** removes everything.
 - The only network requests are the app's own static assets and links you choose to open (for example the YouTube tutorial or a company source URL).
 - If you use an AI chatbot, that provider's privacy policy applies to the conversation. The prompt you copy is the only data you share with it.
@@ -92,7 +116,9 @@ Bewerbungshelfer is privacy-first by design. All PDF generation, merging, compre
 - Compression rasterises pages, so text in compressed files is no longer selectable and fine details can soften. Targets are best-effort; the app always reports the real resulting size.
 - The letter layout follows the spirit of DIN 5008 Form B but is not a certified DIN implementation. Always review the preview before sending.
 - HEIC photos are converted in the browser on a best-effort basis. Some variants may fail; convert to JPG/PNG if needed.
-- AI output can contain mistakes. Check names, addresses and sources before sending an application.
+- AI output can contain mistakes. Check names, dates, addresses and certificate names before sending an application.
+- A Bewerbungsfoto is optional in Germany. The crop tool processes it locally, and it is stored only in your browser.
+- The CV is designed to stay on one page by default. Longer content flows cleanly onto a second page while keeping entries together where possible.
 
 ## Tech stack
 
@@ -140,11 +166,12 @@ src/
   components/              # header, preview, step indicator, notices
   tabs/
     AnschreibenTab.tsx     # 3-step cover letter flow
+    LebenslaufTab.tsx      # guided CV form, AI helpers, layouts, package export
     CombinerTab.tsx        # merge, reorder, image support, compression
     TrackerTab.tsx         # application list, CSV, backup/import
   pages/PrivacyPage.tsx
   state/AppDataContext.tsx # localStorage-backed app state
-  lib/                     # parser, PDF layout, compression, storage, prompts
+  lib/                     # parsers, CV/letter PDF layouts, compression, storage, prompts
   workers/compress.worker.ts
   assets/fonts/            # Liberation Sans TTF + OFL licence
 samples/                   # fictional sample data for manual testing

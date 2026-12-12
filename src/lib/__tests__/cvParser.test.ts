@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeCvDate, parseCvImport } from '../cvParser'
+import { sortCvEntries } from '../cvPdf'
 
 describe('parseCvImport', () => {
   it('parses tagged blocks with markdown, casing and umlaut variants', () => {
@@ -117,5 +118,20 @@ describe('normalizeCvDate', () => {
     expect(normalizeCvDate('2020-05')).toBe('05/2020')
     expect(normalizeCvDate('aktuell')).toBe('heute')
     expect(normalizeCvDate('2021')).toBe('2021')
+  })
+})
+
+describe('sortCvEntries', () => {
+  it('sorts reverse-chronologically and treats ongoing entries as newest', () => {
+    const entries = [
+      { startDate: '09/2018', endDate: '06/2022' },
+      { startDate: '07/2023', endDate: 'heute' },
+      { startDate: '08/2022', endDate: '06/2023' },
+    ]
+    expect(sortCvEntries(entries).map((entry) => entry.startDate)).toEqual([
+      '07/2023',
+      '08/2022',
+      '09/2018',
+    ])
   })
 })

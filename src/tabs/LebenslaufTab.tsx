@@ -711,9 +711,9 @@ export function LebenslaufTab() {
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="badge badge-ok">{t('cv.education.entry', { number: index + 1 })}</span>
                       <div className="flex gap-1">
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ education: moveItem(cv.education, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ education: moveItem(cv.education, index, 1) })} disabled={index === cv.education.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
-                        <button type="button" className="btn-danger h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ education: cv.education.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ education: moveItem(cv.education, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ education: moveItem(cv.education, index, 1) })} disabled={index === cv.education.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
+                        <button type="button" className="btn-danger h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ education: cv.education.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
                       </div>
                     </div>
                     {emptyEducation(entry) && <Notice tone="warn">{t('cv.validation.emptyEntry')}</Notice>}
@@ -771,9 +771,9 @@ export function LebenslaufTab() {
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="badge badge-ok">{t('cv.experience.entry', { number: index + 1 })}</span>
                       <div className="flex gap-1">
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ experience: moveItem(cv.experience, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ experience: moveItem(cv.experience, index, 1) })} disabled={index === cv.experience.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
-                        <button type="button" className="btn-danger h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ experience: cv.experience.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ experience: moveItem(cv.experience, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ experience: moveItem(cv.experience, index, 1) })} disabled={index === cv.experience.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
+                        <button type="button" className="btn-danger h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ experience: cv.experience.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
                       </div>
                     </div>
                     {emptyExperience(entry) && <Notice tone="warn">{t('cv.validation.emptyEntry')}</Notice>}
@@ -868,9 +868,9 @@ export function LebenslaufTab() {
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span className="badge badge-ok">{t('cv.skills.languageEntry', { number: index + 1 })}</span>
                       <div className="flex gap-1">
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ languages: moveItem(cv.languages, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ languages: moveItem(cv.languages, index, 1) })} disabled={index === cv.languages.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
-                        <button type="button" className="btn-danger h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ languages: cv.languages.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ languages: moveItem(cv.languages, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ languages: moveItem(cv.languages, index, 1) })} disabled={index === cv.languages.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
+                        <button type="button" className="btn-danger h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ languages: cv.languages.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
                       </div>
                     </div>
                     <div className="grid gap-3 sm:grid-cols-3">
@@ -912,9 +912,9 @@ export function LebenslaufTab() {
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span className="badge badge-ok">{t('cv.skills.skillEntry', { number: index + 1 })}</span>
                       <div className="flex gap-1">
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ skills: moveItem(cv.skills, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
-                        <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ skills: moveItem(cv.skills, index, 1) })} disabled={index === cv.skills.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
-                        <button type="button" className="btn-danger h-9 min-h-0 w-9 px-0 py-0" onClick={() => updateCv({ skills: cv.skills.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ skills: moveItem(cv.skills, index, -1) })} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
+                        <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ skills: moveItem(cv.skills, index, 1) })} disabled={index === cv.skills.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
+                        <button type="button" className="btn-danger h-10 min-h-0 w-10 px-0 py-0" onClick={() => updateCv({ skills: cv.skills.filter((item) => item.id !== entry.id) })} aria-label={t('combiner.remove')}>×</button>
                       </div>
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -1065,9 +1065,9 @@ export function LebenslaufTab() {
                       </p>
                     </div>
                     <div className="flex shrink-0 gap-1">
-                      <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => setAttachments((current) => moveItem(current, index, -1))} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
-                      <button type="button" className="btn-secondary h-9 min-h-0 w-9 px-0 py-0" onClick={() => setAttachments((current) => moveItem(current, index, 1))} disabled={index === attachments.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
-                      <button type="button" className="btn-danger h-9 min-h-0 w-9 px-0 py-0" onClick={() => setAttachments((current) => current.filter((entry) => entry.id !== item.id))} aria-label={t('combiner.remove')}>×</button>
+                      <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => setAttachments((current) => moveItem(current, index, -1))} disabled={index === 0} aria-label={t('combiner.moveUp')}>↑</button>
+                      <button type="button" className="btn-secondary h-10 min-h-0 w-10 px-0 py-0" onClick={() => setAttachments((current) => moveItem(current, index, 1))} disabled={index === attachments.length - 1} aria-label={t('combiner.moveDown')}>↓</button>
+                      <button type="button" className="btn-danger h-10 min-h-0 w-10 px-0 py-0" onClick={() => setAttachments((current) => current.filter((entry) => entry.id !== item.id))} aria-label={t('combiner.remove')}>×</button>
                     </div>
                   </div>
                 ))}

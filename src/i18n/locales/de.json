@@ -269,7 +269,7 @@
     "lead": "Bewerbungshelfer läuft vollständig in deinem Browser.",
     "p1": "Deine Dateien, Profile und Bewerbungen werden niemals an einen Server gesendet. Es gibt kein Backend, keine Datenbank und keine Anmeldung.",
     "p2": "Die einzigen externen Anfragen entstehen beim Laden der App selbst (z. B. die JavaScript-Dateien dieser Website), beim Laden des optionalen Video-Tutorials von YouTube (youtube-nocookie.com), wenn du die Anleitung öffnest, sowie – falls du es auswählst – beim Öffnen einer Quell-URL, die eine KI dir genannt hat.",
-    "p3": "Deine Daten werden im lokalen Speicher deines Browsers (localStorage) gespeichert. Du kannst sie jederzeit exportieren oder löschen.",
+    "p3": "Deine Daten – einschließlich Lebenslauf und optionalem Foto – werden im lokalen Speicher deines Browsers (localStorage) gespeichert. Du kannst sie jederzeit exportieren oder löschen.",
     "p4": "Wenn du einen KI-Chatbot wie ChatGPT, Claude oder Gemini verwendest, gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Das Kopieren eines Prompts ist der einzige Datenaustausch.",
     "p5": "Es werden keine Analyse- oder Werbedienste eingesetzt.",
     "back": "Zurück zur App"
@@ -397,7 +397,7 @@
     },
     "layout": {
       "title": "Layout",
-      "intro": "Wähle ein Lebenslauf-Layout. Classic, Modern und Executive sind A4 mit auswählbarem Text.",
+      "intro": "Wähle ein Lebenslauf-Layout. Classic, Modern und Executive sind A4 mit auswählbarem Text. Das Anschreiben behält sein DIN-5008-Layout.",
       "classic": "Classic",
       "classicHint": "Klares Schwarz-Weiß-Layout",
       "modern": "Modern",
